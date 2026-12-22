@@ -1,0 +1,77 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#5b0714" />
+    <title>Sukri Vineyards ERP</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="Assets/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="Assets/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="Assets/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar-col">
+            <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+                <div class="offcanvas-header">
+                    <span class="brand brand-sm" id="sidebarLabel"><img src="Assets/img/logo-white.png" alt="Sukri Vineyards" class="brand-logo-sm" /><span class="visually-hidden">Sukri Vineyards ERP</span></span>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <div class="sidebar-inner">
+                        <a class="brand brand-logo d-none d-lg-flex" href="Default.aspx" title="Dashboard">
+                            <img src="Assets/img/logo-white.png" alt="Sukri Vineyards" width="148" height="92" />
+                            <small>Estate ERP</small>
+                        </a>
+                        <nav class="nav-menu" aria-label="Main">
+                            <asp:Literal ID="litMenu" runat="server" />
+                        </nav>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="main">
+            <header class="topbar">
+                <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="topbar-title text-truncate"><asp:ContentPlaceHolder ID="Heading" runat="server" /></div>
+                <div class="dropdown ms-auto">
+                    <button class="btn user-chip dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="avatar"><%: Initials %></span>
+                        <span class="d-none d-sm-inline text-start lh-sm">
+                            <span class="d-block fw-semibold"><%: DisplayName %></span>
+                            <small class="text-body-secondary"><%: RoleName %></small>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li><span class="dropdown-item-text small text-body-secondary">Signed in as <b><%: LoginName %></b></span></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="Login.aspx?logout=1"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a></li>
+                    </ul>
+                </div>
+            </header>
+
+            <main class="content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite"></div>
+
+    <script>window.APP = <asp:Literal ID="litApp" runat="server" />;</script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="Assets/js/app.js"></script>
+    <script src="Assets/js/tankviz.js"></script>
+    <asp:ContentPlaceHolder ID="Scripts" runat="server" />
+</body>
+</html>
